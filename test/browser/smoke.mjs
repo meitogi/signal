@@ -1,6 +1,8 @@
 // Browser ↔ Node smoke : the real browser entry in the agent browser (host Chromium over CDP) talks
-// to a Node peer in this container through a relay on :8788. Not part of `npm test` (needs the
-// agent browser) : `node test/browser/smoke.mjs`. Exits 0 when the exchange is proven both ways.
+// to a Node peer in this container through a relay on :25811, the page on :25800 (the devcontainer
+// registry's signal/smoke-relay and signal/smoke-page). Not part of `npm test` (needs the agent
+// browser) : `AGENT_BROWSER_INSTANCE=b node test/browser/smoke.mjs` (b : instance a holds the user's
+// own sign-ins). Exits 0 when the exchange is proven both ways.
 import { spawnSync } from 'node:child_process';
 import { createReadStream, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -10,8 +12,8 @@ import { createRelay } from '../../src/relay.js';
 import { formatLink, joinRoom, newSecret } from '../../src/node.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
-const PAGE_PORT = 8091;
-const RELAY_PORT = 8788;
+const PAGE_PORT = 25800;
+const RELAY_PORT = 25811;
 const CDP = '/opt/devcontainer/base/skills/visual-loop/scripts/cdp.mjs';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript' };
 const log = (line) => console.log(`[smoke] ${line}`);
