@@ -42,6 +42,13 @@ node.on('error', (e) => log(`node error ${e.code} ${e.message}`));
 await node.ready;
 log(`node in the room as ${node.id} (creator ${node.isCreator})`);
 
+// The agent browser runs on the host : it reaches both ports through VS Code's forwards, which
+// appear on its next scan of the container's processes (~12 s measured) — not when they listen.
+for (let s = Number(process.env.SMOKE_FORWARD_S ?? 20); s > 0; s -= 5) {
+  log(`… ${s} s left for VS Code to forward ${PAGE_PORT} and ${RELAY_PORT}`);
+  await new Promise((r) => setTimeout(r, Math.min(5, s) * 1000));
+}
+
 const evalJs = (js) => {
   const r = spawnSync('node', [CDP, 'eval', '--json', '--', js], { encoding: 'utf8', env: { ...process.env, ...cdpEnv } });
   if (r.status !== 0) throw new Error(`cdp eval failed : ${r.stderr || r.stdout}`);
