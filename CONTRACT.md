@@ -4,7 +4,7 @@ Ce document décrit ce que fait le paquet `@meitogi/signal`, assez précisément
 écrire le code d'une application contre lui. Si un point change, ce document change
 avec, et la ligne « Changements » en bas le dit.
 
-> **Statut** : utilisable, version 0.1.2, installée depuis GitHub (pas encore sur npm, voir
+> **Statut** : utilisable, version 0.1.3, installée depuis GitHub (pas encore sur npm, voir
 > « Installer »). Le relay en ligne `wss://signal.du.ranchchoco.boo` parle ce protocole et
 > demande une clé par application.
 
@@ -25,7 +25,7 @@ personne d'autre ne puisse lire, entrer ou se faire passer pour l'un d'eux.
 ## Installer
 
 ```
-npm install github:meitogi/signal#v0.1.2
+npm install github:meitogi/signal#v0.1.3
 ```
 
 En attendant sa publication sur npm, le paquet s'installe depuis son dépôt, épinglé sur un tag :
@@ -418,7 +418,7 @@ un HTTP 429 avant même le WebSocket.
   ses anciens clients) et demande une `relayKey` : une par application, donnée par son exploitant.
   Une clé refusée est une faute pour le relay (`key`, fatale, la room ne réessaie pas) : cinq en
   10 min bannissent l'IP. Ne pas boucler sur `joinRoom()` après un `key`.
-- Pour tester sans clé, lancer un relay local (`npx github:meitogi/signal#v0.1.2`, puis
+- Pour tester sans clé, lancer un relay local (`npx github:meitogi/signal#v0.1.3`, puis
   `relay: 'ws://localhost:8787'`).
 
 ## Changements
@@ -450,3 +450,5 @@ un HTTP 429 avant même le WebSocket.
   `room.connect(id)` pour un lien à la demande, `room.members` et l'événement `members` pour savoir
   qui est là. Deux offres qui se croisent donnent un seul lien (l'id le plus petit l'emporte). Le
   défaut reste `'auto'` : rien ne change pour une app existante. Relay inchangé.
+- 2027-01-01 — 0.1.3, dépendance `ws` passée à `^8.23.4` : 8.22.x admet la faille
+  GHSA-37g9-w4hg-h9qr (`npm audit` : 0 vulnérabilité). Aucun changement d'API, client ni relay.
